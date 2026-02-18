@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Language Translator</title>
+</head>
+<body>
+
+<h2>Language Translator</h2>
+
+<textarea id="inputText" rows="4" cols="50"></textarea><br><br>
+
+<select id="sourceLang">
+    <option value="en">English</option>
+    <option value="ta">Tamil</option>
+    <option value="hi">Hindi</option>
+</select>
+
+→
+
+<select id="targetLang">
+    <option value="ta">Tamil</option>
+    <option value="en">English</option>
+    <option value="hi">Hindi</option>
+</select>
+
+<br><br>
+
+<button onclick="translateText()">Translate</button>
+
+<br><br>
+
+<textarea id="outputText" rows="4" cols="50"></textarea>
+
+<script>
+async function translateText() {
+    let text = document.getElementById("inputText").value;
+    let source = document.getElementById("sourceLang").value;
+    let target = document.getElementById("targetLang").value;
+
+    let response = await fetch("/translate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+            text: text,
+            source: source,
+            target: target
+        })
+    });
+
+    let data = await response.json();
+    document.getElementById("outputText").value = data.translatedText;
+}
+</script>
+
+</body>
+</html>
